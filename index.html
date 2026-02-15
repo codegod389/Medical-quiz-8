@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muscle Physiology: Comprehensive Quiz</title>
+    <style>
+        :root {
+            --primary: #2d3748;
+            --secondary: #4a5568;
+            --accent: #718096;
+            --light: #f7fafc;
+            --dark: #1a202c;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --sympathetic-color: #e53e3e;
+            --parasympathetic-color: #4299e1;
+            --cranial-color: #9f7aea;
+            --sacral-color: #48bb78;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(45, 55, 72, 0.9), rgba(74, 85, 104, 0.9)), 
+                        url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary), var(--sympathetic-color));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nervous-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--sympathetic-color), var(--parasympathetic-color));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .quiz-info {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .info-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .quiz-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .questions-section {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section.visible {
+            display: block;
+        }
+        
+        .question {
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 5px;
+        }
+        
+        .question-number::before {
+            content: "Q";
+            background: linear-gradient(135deg, var(--primary), var(--sympathetic-color));
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .question-text {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            background: linear-gradient(to right, var(--light), #f7fafc);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sympathetic-note {
+            background: linear-gradient(to right, #fff5f5, #fed7d7);
+            border-left: 5px solid var(--sympathetic-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .parasympathetic-note {
+            background: linear-gradient(to right, #ebf8ff, #bee3f8);
+            border-left: 5px solid var(--parasympathetic-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cranial-note {
+            background: linear-gradient(to right, #faf5ff, #e9d8fd);
+            border-left: 5px solid var(--cranial-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sacral-note {
+            background: linear-gradient(to right, #f0fff4, #c6f6d5);
+            border-left: 5px solid var(--sacral-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .peripheral-note {
+            background: linear-gradient(to right, #fffaf0, #feebc8);
+            border-left: 5px solid var(--warning);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-style: italic;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 18px 25px;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.08rem;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: attr(data-letter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+            border-right: 2px solid #cbd5e0;
+        }
+        
+        .option-content {
+            margin-left: 45px;
+        }
+        
+        .option:hover {
+            background-color: #f7fafc;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option.selected {
+            background-color: #e6fffa;
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.15);
+        }
+        
+        .option.correct {
+            background-color: #f0fff4;
+            border-color: var(--success);
+            box-shadow: 0 4px 12px rgba(56, 161, 105, 0.15);
+        }
+        
+        .option.incorrect {
+            background-color: #fff5f5;
+            border-color: var(--danger);
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.15);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+        
+        button {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.15rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--sympathetic-color), var(--primary));
+            color: white;
+            flex: 2;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #ffffff, #f7fafc);
+            color: var(--dark);
+            flex: 1;
+            border: 2px solid #cbd5e0;
+        }
+        
+        .reset-btn:hover {
+            background: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .results-section {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--sympathetic-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .score-value {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            gap: 25px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            flex: 1;
+            transition: transform 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .passed .stat-value {
+            color: var(--success);
+        }
+        
+        .failed .stat-value {
+            color: var(--danger);
+        }
+        
+        .attempted .stat-value {
+            color: var(--secondary);
+        }
+        
+        .answer-bank {
+            margin-top: 50px;
+        }
+        
+        .answer-item {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-correct {
+            color: var(--success);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #f0fff4;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .answer-incorrect {
+            color: var(--danger);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #fff5f5;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sympathetic-color), var(--primary));
+            transition: width 0.5s;
+        }
+        
+        @media (max-width: 1200px) {
+            .quiz-container {
+                flex-direction: column;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .score-value {
+                font-size: 2.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nervous-icon">💪</div>
+            <h1>Muscle Physiology: Comprehensive Quiz</h1>
+            <p class="subtitle">70 Questions Covering Structure & Function of Skeletal, Smooth, and Cardiac Muscle</p>
+            <div class="difficulty-badge">ADVANCED MUSCLE PHYSIOLOGY & ANATOMY</div>
+        </header>
+        
+        <div class="quiz-info">
+            <div class="info-item">
+                <div class="info-value">70</div>
+                <div class="info-label">Questions</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Skeletal</div>
+                <div class="info-label">Muscle</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Smooth</div>
+                <div class="info-label">Muscle</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Cardiac</div>
+                <div class="info-label">Muscle</div>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress-bar" style="width: 0%"></div>
+        </div>
+        
+        <div class="quiz-container">
+            <div class="questions-section" id="questions-section">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+            
+            <div class="answer-section" id="answer-section">
+                <h2>Comprehensive Answer Bank</h2>
+                <p>Detailed explanations based on Guyton & Hall Textbook of Medical Physiology</p>
+                <div id="answer-bank">
+                    <!-- Answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="reset-btn" id="reset-btn">Reset Quiz</button>
+            <button class="submit-btn" id="submit-btn">Submit Answers</button>
+        </div>
+        
+        <div class="results-section" id="results-section">
+            <div class="score-display">
+                <h2>Your Muscle Physiology Knowledge Score</h2>
+                <div class="score-value" id="score-value">0/70</div>
+                <p>Comprehensive Coverage of Skeletal, Smooth, and Cardiac Muscle Structure & Function</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box attempted">
+                    <div class="stat-value" id="attempted-value">0</div>
+                    <div class="stat-label">Questions Attempted</div>
+                </div>
+                <div class="stat-box passed">
+                    <div class="stat-value" id="passed-value">0</div>
+                    <div class="stat-label">Questions Passed</div>
+                </div>
+                <div class="stat-box failed">
+                    <div class="stat-value" id="failed-value">0</div>
+                    <div class="stat-label">Questions Failed</div>
+                </div>
+            </div>
+            
+            <div class="answer-bank">
+                <h3>Detailed Explanations</h3>
+                <div id="detailed-answers">
+                    <!-- Detailed answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 70 Comprehensive questions on Muscle Physiology
+        const quizData = [
+            // Questions 1-25: Skeletal Muscle
+            {
+                question: "The basic contractile unit of skeletal muscle is the:",
+                options: [
+                    "Sarcomere",
+                    "Myofibril",
+                    "Muscle fiber",
+                    "Fascicle"
+                ],
+                correct: 0,
+                explanation: "The sarcomere is the basic contractile unit, extending from one Z-line to the next Z-line. It contains actin (thin filaments) and myosin (thick filaments) arranged in a highly organized pattern."
+            },
+            {
+                question: "Which protein forms the thick filaments in skeletal muscle?",
+                options: [
+                    "Actin",
+                    "Myosin",
+                    "Troponin",
+                    "Tropomyosin"
+                ],
+                correct: 1,
+                explanation: "Myosin molecules form the thick filaments. Each myosin molecule has a tail region and two globular heads that contain ATPase activity and actin-binding sites."
+            },
+            {
+                question: "The regulatory proteins in skeletal muscle are:",
+                options: [
+                    "Actin and myosin",
+                    "Troponin and tropomyosin",
+                    "Titin and nebulin",
+                    "Dystrophin and spectrin"
+                ],
+                correct: 1,
+                explanation: "Troponin and tropomyosin are regulatory proteins that control the interaction between actin and myosin. Troponin has three subunits: TnC (calcium-binding), TnI (inhibitory), and TnT (tropomyosin-binding)."
+            },
+            {
+                question: "During skeletal muscle contraction, calcium binds to:",
+                options: [
+                    "Tropomyosin",
+                    "Actin",
+                    "Troponin C",
+                    "Myosin"
+                ],
+                correct: 2,
+                explanation: "Calcium binds to troponin C, causing a conformational change that moves tropomyosin away from the myosin-binding sites on actin, allowing cross-bridge formation and contraction."
+            },
+            {
+                question: "The sarcoplasmic reticulum functions primarily to:",
+                options: [
+                    "Synthesize contractile proteins",
+                    "Store and release calcium",
+                    "Generate ATP",
+                    "Transmit action potentials"
+                ],
+                correct: 1,
+                explanation: "The sarcoplasmic reticulum (SR) is a specialized endoplasmic reticulum that stores calcium ions. During muscle excitation, calcium is released from the SR into the cytoplasm."
+            },
+            {
+                question: "T-tubules (transverse tubules) are extensions of the:",
+                options: [
+                    "Sarcoplasmic reticulum",
+                    "Sarcolemma",
+                    "Mitochondria",
+                    "Golgi apparatus"
+                ],
+                correct: 1,
+                explanation: "T-tubules are invaginations of the sarcolemma that penetrate deep into the muscle fiber. They conduct action potentials into the fiber interior, triggering calcium release from terminal cisternae of the SR."
+            },
+            {
+                question: "The motor unit consists of:",
+                options: [
+                    "One motor neuron and all muscle fibers it innervates",
+                    "One muscle fiber and all motor neurons that innervate it",
+                    "All motor neurons in a spinal cord segment",
+                    "All muscle fibers in a fascicle"
+                ],
+                correct: 0,
+                explanation: "A motor unit consists of a single alpha motor neuron and all the skeletal muscle fibers it innervates. Small motor units (e.g., eye muscles) allow fine control; large motor units (e.g., leg muscles) generate more force."
+            },
+            {
+                question: "The neuromuscular junction neurotransmitter is:",
+                options: [
+                    "Norepinephrine",
+                    "Acetylcholine",
+                    "Dopamine",
+                    "GABA"
+                ],
+                correct: 1,
+                explanation: "Acetylcholine (ACh) is released from motor neuron terminals, binds to nicotinic ACh receptors on the motor end plate, causing depolarization (end plate potential) that triggers muscle action potential."
+            },
+            {
+                question: "Rigor mortis occurs because after death:",
+                options: [
+                    "ATP is depleted, so cross-bridges cannot detach",
+                    "Calcium pumps continue working",
+                    "Actin filaments degrade",
+                    "Myosin heads lose their binding sites"
+                ],
+                correct: 0,
+                explanation: "Rigor mortis: after death, ATP depletion prevents myosin heads from detaching from actin → muscles remain contracted. Develops 3-4 hours post-mortem, peaks at 12 hours, dissipates as proteins degrade (24-48 hours)."
+            },
+            {
+                question: "The length-tension relationship in skeletal muscle shows that maximum tension develops when:",
+                options: [
+                    "Muscle is extremely stretched",
+                    "Muscle is extremely shortened",
+                    "Sarcomeres are at optimal overlap length",
+                    "Calcium concentration is minimal"
+                ],
+                correct: 2,
+                explanation: "Maximum tension develops at optimal sarcomere length (2.0-2.2 μm) where there is optimal overlap between actin and myosin filaments. Too short (filaments overlap too much) or too long (little overlap) reduces tension."
+            },
+            {
+                question: "Which type of skeletal muscle fiber has the fastest contraction speed?",
+                options: [
+                    "Type I (slow oxidative)",
+                    "Type IIa (fast oxidative-glycolytic)",
+                    "Type IIx (fast glycolytic)",
+                    "All contract at same speed"
+                ],
+                correct: 2,
+                explanation: "Type IIx (fast glycolytic) fibers have the fastest contraction speed but fatigue quickly. Type I (slow oxidative) are slow but fatigue-resistant. Type IIa are intermediate."
+            },
+            {
+                question: "Muscle fatigue during intense exercise is primarily due to:",
+                options: [
+                    "Depletion of ATP",
+                    "Accumulation of lactic acid",
+                    "Glycogen depletion",
+                    "Multiple factors including ion imbalances and metabolic changes"
+                ],
+                correct: 3,
+                explanation: "Fatigue is multifactorial: 1) Ion imbalances (K⁺ accumulation in T-tubules), 2) Metabolic changes (Pi, ADP, lactate accumulation), 3) Glycogen depletion (long-term), 4) Reduced Ca²⁺ release from SR, 5) Central fatigue."
+            },
+            {
+                question: "The size principle of motor unit recruitment states that:",
+                options: [
+                    "Larger motor units are recruited first",
+                    "Smaller motor units are recruited first",
+                    "All motor units are recruited simultaneously",
+                    "Recruitment order is random"
+                ],
+                correct: 1,
+                explanation: "Size principle: smaller motor units (type I fibers, lower threshold) are recruited first for light loads; larger motor units (type II fibers, higher threshold) are recruited progressively as force requirement increases."
+            },
+            {
+                question: "During isotonic contraction:",
+                options: [
+                    "Muscle length changes while tension remains constant",
+                    "Muscle tension changes while length remains constant",
+                    "Both length and tension remain constant",
+                    "Muscle generates no tension"
+                ],
+                correct: 0,
+                explanation: "Isotonic contraction: muscle changes length while tension remains constant (e.g., lifting a weight). Isometric contraction: muscle length remains constant while tension changes (e.g., pushing against immovable object)."
+            },
+            {
+                question: "The force-velocity relationship shows that:",
+                options: [
+                    "Maximum force occurs at maximum velocity",
+                    "Maximum velocity occurs at zero load",
+                    "Force and velocity are unrelated",
+                    "Maximum force occurs at zero velocity"
+                ],
+                correct: 3,
+                explanation: "Force-velocity relationship: maximum force (isometric) at zero velocity; maximum velocity at zero load. As velocity increases, force decreases due to limited time for cross-bridge formation."
+            },
+            {
+                question: "Muscle spindles function as:",
+                options: [
+                    "Length sensors",
+                    "Tension sensors",
+                    "Pain receptors",
+                    "Proprioceptors for joint position"
+                ],
+                correct: 0,
+                explanation: "Muscle spindles are stretch receptors within muscle that sense length and rate of length change. They consist of intrafusal fibers with sensory endings (Ia, II) and gamma motor neurons for sensitivity adjustment."
+            },
+            {
+                question: "Golgi tendon organs function as:",
+                options: [
+                    "Length sensors",
+                    "Tension sensors",
+                    "Pain receptors",
+                    "Temperature sensors"
+                ],
+                correct: 1,
+                explanation: "Golgi tendon organs (in tendon) sense muscle tension. They activate Ib inhibitory interneurons → inhibit alpha motor neurons of same muscle (autogenic inhibition) to prevent excessive force and damage."
+            },
+            {
+                question: "The stretch reflex involves:",
+                options: [
+                    "Monosynaptic excitation of agonist and inhibition of antagonist",
+                    "Polysynaptic excitation of antagonist",
+                    "Only inhibitory signals",
+                    "Cortical processing only"
+                ],
+                correct: 0,
+                explanation: "Stretch reflex (myotatic reflex): muscle stretch → spindle activation → Ia afferents → monosynaptic excitation of alpha motor neurons to same muscle (agonist) + reciprocal inhibition (via Ia inhibitory interneuron) to antagonist."
+            },
+            {
+                question: "Tetanus in skeletal muscle refers to:",
+                options: [
+                    "A bacterial infection",
+                    "Sustained contraction due to high-frequency stimulation",
+                    "Complete relaxation between stimuli",
+                    "Single twitch contraction"
+                ],
+                correct: 1,
+                explanation: "Tetanus: high-frequency stimulation causes calcium to remain elevated → summation of twitches → sustained contraction. Incomplete tetanus shows partial relaxation; complete tetanus shows no relaxation. Normal muscle contraction is tetanic."
+            },
+            {
+                question: "Duchenne muscular dystrophy results from deficiency in:",
+                options: [
+                    "Dystrophin",
+                    "Myosin",
+                    "Actin",
+                    "Troponin"
+                ],
+                correct: 0,
+                explanation: "Duchenne MD: X-linked recessive, dystrophin deficiency → membrane fragility → muscle degeneration. Becker MD: milder, partially functional dystrophin. Elevated creatine kinase (CK) due to muscle damage."
+            },
+            {
+                question: "Malignant hyperthermia is triggered by:",
+                options: [
+                    "Succinylcholine or volatile anesthetics",
+                    "Calcium channel blockers",
+                    "Beta-blockers",
+                    "Antibiotics"
+                ],
+                correct: 0,
+                explanation: "Malignant hyperthermia: genetic (RYR1 mutation) → abnormal ryanodine receptor in SR → excessive Ca²⁺ release with anesthetics → hypermetabolism, rigidity, fever, acidosis, hyperkalemia. Treated with dantrolene."
+            },
+            {
+                question: "The immediate energy source for muscle contraction is:",
+                options: [
+                    "Creatine phosphate",
+                    "ATP",
+                    "Glycogen",
+                    "Fatty acids"
+                ],
+                correct: 1,
+                explanation: "ATP is immediate energy source hydrolyzed by myosin ATPase. Creatine phosphate rapidly regenerates ATP. Glycogen and fatty acids provide longer-term energy through oxidative phosphorylation."
+            },
+            {
+                question: "Myoglobin functions to:",
+                options: [
+                    "Store oxygen in muscle",
+                    "Transport oxygen in blood",
+                    "Store calcium",
+                    "Hydrolyze ATP"
+                ],
+                correct: 0,
+                explanation: "Myoglobin is an oxygen-binding protein in muscle (especially type I fibers) with higher affinity than hemoglobin. Stores oxygen, facilitates oxygen diffusion to mitochondria. Gives red color to oxidative muscles."
+            },
+            {
+                question: "The sliding filament theory states that:",
+                options: [
+                    "Filaments shorten during contraction",
+                    "Filaments slide past each other without shortening",
+                    "Filaments disappear during contraction",
+                    "Only thin filaments move"
+                ],
+                correct: 1,
+                explanation: "Sliding filament theory: during contraction, thin (actin) filaments slide past thick (myosin) filaments → sarcomere shortens, but filament lengths don't change. Cross-bridge cycling powered by ATP hydrolysis."
+            },
+            {
+                question: "Which ion is primarily responsible for initiating skeletal muscle contraction?",
+                options: [
+                    "Sodium",
+                    "Potassium",
+                    "Calcium",
+                    "Chloride"
+                ],
+                correct: 2,
+                explanation: "Calcium release from SR (triggered by action potential via DHP receptor-RYR interaction) increases cytosolic [Ca²⁺] from ~10⁻⁷ M to ~10⁻⁵ M → binds troponin C → initiates contraction."
+            },
+            {
+                question: "The refractory period in skeletal muscle is shorter than in nerve because:",
+                options: [
+                    "Muscle action potentials are shorter",
+                    "Muscle has faster Na⁺ channel inactivation",
+                    "Muscle repolarizes more quickly",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Skeletal muscle refractory period (~2-5 ms) is shorter than nerve (~10 ms) due to shorter action potential duration, allowing high-frequency firing (up to 50-100 Hz) needed for tetanic contraction."
+
+            // Questions 26-45: Smooth Muscle
+            },
+            {
+                question: "Smooth muscle lacks which striated muscle feature?",
+                options: [
+                    "Sarcomeres",
+                    "Actin and myosin",
+                    "Calcium regulation",
+                    "Contractility"
+                ],
+                correct: 0,
+                explanation: "Smooth muscle lacks organized sarcomeres (no Z-lines, A bands, I bands). Actin and myosin are arranged obliquely, forming a lattice network. Dense bodies serve as attachment points."
+            },
+            {
+                question: "Smooth muscle contraction is primarily regulated by:",
+                options: [
+                    "Troponin-tropomyosin system",
+                    "Calmodulin and myosin light chain kinase",
+                    "Calsequestrin",
+                    "Ryanodine receptors"
+                ],
+                correct: 1,
+                explanation: "Smooth muscle uses calmodulin (binds Ca²⁺) → activates myosin light chain kinase (MLCK) → phosphorylates myosin light chains → cross-bridge cycling. Myosin light chain phosphatase (MLCP) dephosphorylates → relaxation."
+            },
+            {
+                question: "Multi-unit smooth muscle is characterized by:",
+                options: [
+                    "Independent innervation of each cell",
+                    "Gap junctions connecting cells",
+                    "Spontaneous activity",
+                    "Response to stretch"
+                ],
+                correct: 0,
+                explanation: "Multi-unit smooth muscle: each cell independently innervated (e.g., iris, piloerector muscles, large arteries). Single-unit (visceral) smooth muscle: connected by gap junctions → syncytial behavior (e.g., GI tract, uterus)."
+            },
+            {
+                question: "The latch state in smooth muscle allows:",
+                options: [
+                    "Sustained contraction with low energy expenditure",
+                    "Rapid contraction",
+                    "Complete relaxation",
+                    "High ATP consumption"
+                ],
+                correct: 0,
+                explanation: "Latch state: after initial phosphorylation, cross-bridges dephosphorylated but remain attached → sustained tension with low ATP consumption. Important for maintaining tone (e.g., vascular, urinary bladder)."
+            },
+            {
+                question: "Calcium enters smooth muscle cells primarily through:",
+                options: [
+                    "Voltage-gated calcium channels",
+                    "Ligand-gated calcium channels",
+                    "Stretch-activated channels",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Smooth muscle calcium sources: 1) Extracellular via L-type VGCCs, 2) Receptor-operated channels (e.g., IP₃-mediated), 3) Stretch-activated channels, 4) SR release via IP₃ receptors (no RYR in most smooth muscle)."
+            },
+            {
+                question: "Smooth muscle tone refers to:",
+                options: [
+                    "Baseline level of contraction",
+                    "Complete relaxation",
+                    "Maximum contraction",
+                    "Frequency of action potentials"
+                ],
+                correct: 0,
+                explanation: "Tone: baseline contraction maintained by low-level calcium entry and latch bridges. Important for maintaining blood vessel diameter, gastrointestinal tone, bladder tone. Regulated by neural, hormonal, local factors."
+            },
+            {
+                question: "Pacemaker activity in single-unit smooth muscle is due to:",
+                options: [
+                    "Spontaneous depolarization of interstitial cells of Cajal",
+                    "Constant neural input",
+                    "Hormonal stimulation",
+                    "Stretch only"
+                ],
+                correct: 0,
+                explanation: "Interstitial cells of Cajal (ICC) in GI tract generate slow waves (pacemaker potentials) that trigger smooth muscle action potentials. Regulate rhythmic contractions (peristalsis)."
+            },
+            {
+                question: "Nitric oxide causes smooth muscle relaxation by:",
+                options: [
+                    "Increasing cGMP → activating PKG → decreasing calcium",
+                    "Increasing cAMP → activating PKA",
+                    "Directly blocking calcium channels",
+                    "Inhibiting actin"
+                ],
+                correct: 0,
+                explanation: "NO → activates guanylyl cyclase → increases cGMP → activates protein kinase G (PKG) → decreases [Ca²⁺] (inhibits VGCCs, activates K⁺ channels, inhibits IP₃ formation) → relaxation. Important in vascular relaxation."
+            },
+            {
+                question: "Beta-2 adrenergic receptor activation causes smooth muscle:",
+                options: [
+                    "Contraction",
+                    "Relaxation",
+                    "No effect",
+                    "Hyperplasia"
+                ],
+                correct: 1,
+                explanation: "β₂-adrenergic receptors (bronchial, vascular smooth muscle): Gs protein → ↑ cAMP → ↑ PKA → ↓ MLCK activity, ↑ MLCP activity → relaxation. β-agonists (albuterol) used for asthma (bronchodilation)."
+            },
+            {
+                question: "Alpha-1 adrenergic receptor activation causes vascular smooth muscle:",
+                options: [
+                    "Contraction (vasoconstriction)",
+                    "Relaxation (vasodilation)",
+                    "No effect",
+                    "Hyperplasia"
+                ],
+                correct: 0,
+                explanation: "α₁-adrenergic receptors: Gq protein → ↑ IP₃/DAG → ↑ [Ca²⁺] → contraction (vasoconstriction). Important in blood pressure regulation. α-antagonists (prazosin) cause vasodilation."
+            },
+            {
+                question: "Myogenic autoregulation in blood vessels involves:",
+                options: [
+                    "Stretch-induced contraction",
+                    "Neural control only",
+                    "Hormonal control only",
+                    "Endothelial control only"
+                ],
+                correct: 0,
+                explanation: "Myogenic response: increased intravascular pressure stretches smooth muscle → depolarization via stretch-activated channels → Ca²⁺ entry → contraction. Maintains constant blood flow despite pressure changes (e.g., cerebral, renal circulation)."
+            },
+            {
+                question: "Smooth muscle can undergo:",
+                options: [
+                    "Only contraction",
+                    "Contraction, hypertrophy, and hyperplasia",
+                    "Only hypertrophy",
+                    "Only hyperplasia"
+                ],
+                correct: 1,
+                explanation: "Smooth muscle can: 1) Contract, 2) Hypertrophy (increase size, e.g., uterine during pregnancy), 3) Hyperplasia (increase number, e.g., atherosclerosis, asthma). Striated muscle mainly hypertrophies (limited hyperplasia)."
+            },
+            {
+                question: "Dense bodies in smooth muscle function similarly to:",
+                options: [
+                    "Z-lines in skeletal muscle",
+                    "T-tubules",
+                    "Sarcoplasmic reticulum",
+                    "Mitochondria"
+                ],
+                correct: 0,
+                explanation: "Dense bodies: anchor actin filaments (like Z-lines). Connected to cell membrane via dense plaques. During contraction, cell shortens and bulges (corkscrew contraction) since filaments are arranged obliquely."
+            },
+            {
+                question: "The source of calcium for smooth muscle contraction varies by tissue but commonly includes:",
+                options: [
+                    "Only intracellular stores",
+                    "Only extracellular calcium",
+                    "Both intracellular and extracellular sources",
+                    "No calcium required"
+                ],
+                correct: 2,
+                explanation: "Smooth muscle uses both: 1) Extracellular calcium via VGCCs, ROCEs, SOCEs; 2) Intracellular SR release via IP₃ receptors. Proportion varies: vascular muscle relies more on extracellular Ca²⁺, visceral more on SR release."
+            },
+            {
+                question: "Endothelin-1 causes:",
+                options: [
+                    "Smooth muscle contraction",
+                    "Smooth muscle relaxation",
+                    "No effect",
+                    "Smooth muscle proliferation"
+                ],
+                correct: 0,
+                explanation: "Endothelin-1 (from endothelium): potent vasoconstrictor via ETₐ receptors on smooth muscle → ↑ IP₃/DAG → ↑ [Ca²⁺] → contraction. Also promotes smooth muscle proliferation. Antagonists used for pulmonary hypertension."
+            },
+            {
+                question: "Phasic smooth muscle contraction is characterized by:",
+                options: [
+                    "Sustained contraction",
+                    "Rhythmic contraction-relaxation cycles",
+                    "No contraction",
+                    "Very slow contraction only"
+                ],
+                correct: 1,
+                explanation: "Phasic smooth muscle: rhythmic contractions (e.g., GI peristalsis, ureter). Tonic smooth muscle: sustained contraction (e.g., sphincters, vascular). Many smooth muscles show both patterns depending on conditions."
+            },
+            {
+                question: "Calcium sensitization in smooth muscle refers to:",
+                options: [
+                    "Increased contractile force without increased calcium",
+                    "Decreased calcium sensitivity",
+                    "Calcium-independent contraction",
+                    "Calcium storage enhancement"
+                ],
+                correct: 0,
+                explanation: "Calcium sensitization: increased contractility without increased [Ca²⁺] via inhibition of MLCP (e.g., by Rho kinase). Mechanisms: 1) RhoA → Rho kinase → inhibits MLCP, 2) PKC → inhibits MLCP. Important in hypertension, vasospasm."
+            },
+            {
+                question: "The primary energy source for sustained smooth muscle contraction is:",
+                options: [
+                    "Glycolysis",
+                    "Oxidative phosphorylation",
+                    "Creatine phosphate",
+                    "All equally important"
+                ],
+                correct: 0,
+                explanation: "Smooth muscle relies heavily on glycolysis (even with oxygen present) due to: 1) High glycolytic enzyme levels, 2) Less developed SR (less calcium pumping ATPase), 3) Latch state reduces ATP demand. More efficient for sustained contractions."
+            },
+            {
+                question: "Smooth muscle action potentials are typically:",
+                options: [
+                    "Similar to skeletal muscle action potentials",
+                    "Slow waves with spikes",
+                    "Only graded potentials",
+                    "Non-existent"
+                ],
+                correct: 1,
+                explanation: "Smooth muscle action potentials: 1) Slow waves (pacemaker potentials from ICC), 2) Spike potentials (Ca²⁺-based, longer duration than skeletal), 3) Some have only graded potentials (no action potentials)."
+            },
+            {
+                question: "Atonia refers to:",
+                options: [
+                    "Excessive smooth muscle contraction",
+                    "Loss of smooth muscle tone",
+                    "Smooth muscle hypertrophy",
+                    "Smooth muscle hyperplasia"
+                ],
+                correct: 1,
+                explanation: "Atonia: loss of tone (e.g., uterine atony after delivery → postpartum hemorrhage, bladder atony → urinary retention). Opposite: hypertonia (excessive tone, e.g., bronchospasm in asthma)."
+
+            // Questions 46-70: Cardiac Muscle
+            },
+            {
+                question: "Cardiac muscle cells are connected by:",
+                options: [
+                    "Intercalated discs",
+                    "Neuromuscular junctions",
+                    "Gap junctions only",
+                    "Tight junctions only"
+                ],
+                correct: 0,
+                explanation: "Intercalated discs contain: 1) Fascia adherens (anchor actin, like Z-lines), 2) Desmosomes (mechanical coupling), 3) Gap junctions (electrical coupling, allow rapid action potential propagation). Creates functional syncytium."
+            },
+            {
+                question: "The plateau phase of cardiac action potential is due to:",
+                options: [
+                    "Inward Na⁺ current",
+                    "Inward Ca²⁺ current and decreased K⁺ current",
+                    "Outward K⁺ current only",
+                    "Cl⁻ current"
+                ],
+                correct: 1,
+                explanation: "Cardiac AP phases: 0) Fast Na⁺ influx (depolarization), 1) Initial repolarization (K⁺), 2) Plateau (L-type Ca²⁺ influx + decreased K⁺), 3) Repolarization (K⁺ efflux), 4) Resting potential. Plateau prolongs AP duration (~200-300 ms)."
+            },
+            {
+                question: "Cardiac muscle contraction is initiated by:",
+                options: [
+                    "Neural stimulation only",
+                    "Calcium-induced calcium release",
+                    "Direct electrical stimulation",
+                    "Hormones only"
+                ],
+                correct: 1,
+                explanation: "Calcium-induced calcium release (CICR): AP → L-type Ca²⁺ channels open → small Ca²⁺ influx triggers ryanodine receptors (RyR2) on SR → massive Ca²⁺ release. Different from skeletal muscle where DHP receptor directly opens RyR1."
+            },
+            {
+                question: "The absolute refractory period in cardiac muscle lasts:",
+                options: [
+                    "About as long as skeletal muscle",
+                    "Throughout the entire contraction",
+                    "Only during relaxation",
+                    "Very short period"
+                ],
+                correct: 1,
+                explanation: "Cardiac absolute refractory period lasts ~200-300 ms, nearly as long as the contraction. Prevents tetanus and allows time for filling. Relative refractory period follows. Essential for rhythmic pumping."
+            },
+            {
+               question: "The normal pacemaker of the heart is the:",
+                options: [
+                    "SA node",
+                    "AV node",
+                    "Bundle of His",
+                    "Purkinje fibers"
+                ],
+                correct: 0,
+                explanation: "SA node (sinoatrial): normal pacemaker (60-100 bpm). AV node (40-60 bpm), Purkinje fibers (20-40 bpm) are latent pacemakers. SA node depolarizes fastest due to funny current (Iₓ) and Ca²⁺ currents."
+            },
+            {
+                question: "The Frank-Starling law states that:",
+                options: [
+                    "Heart rate increases with increased venous return",
+                    "Stroke volume increases with increased end-diastolic volume",
+                    "Contractility increases with sympathetic stimulation",
+                    "Afterload decreases with vasodilation"
+                ],
+                correct: 1,
+                explanation: "Frank-Starling mechanism: increased venous return → increased end-diastolic volume (preload) → increased sarcomere stretch (within limits) → increased force of contraction → increased stroke volume. Intrinsic mechanism matching output to input."
+            },
+            {
+                question: "Positive inotropy refers to:",
+                options: [
+                    "Increased heart rate",
+                    "Increased contractility",
+                    "Increased conduction velocity",
+                    "Increased relaxation"
+                ],
+                correct: 1,
+                explanation: "Inotropy: contractility. Positive inotropic agents (sympathetic stimulation, digitalis, calcium) increase contractility. Negative inotropic agents (beta-blockers, calcium channel blockers, acidosis) decrease contractility."
+            },
+            {
+                question: "The effect of sympathetic stimulation on cardiac muscle includes:",
+                options: [
+                    "Increased heart rate, contractility, conduction velocity",
+                    "Decreased heart rate, increased contractility",
+                    "Increased heart rate only",
+                    "No effect on contractility"
+                ],
+                correct: 0,
+                explanation: "Sympathetic (norepinephrine on β₁ receptors): 1) ↑ heart rate (chronotropy), 2) ↑ contractility (inotropy), 3) ↑ conduction velocity (dromotropy), 4) ↓ refractory period. cAMP → PKA → phosphorylates channels/pumps."
+            },
+            {
+                question: "Parasympathetic stimulation affects mainly:",
+                options: [
+                    "Ventricles",
+                    "SA and AV nodes",
+                    "Purkinje fibers",
+                    "All cardiac tissue equally"
+                ],
+                correct: 1,
+                explanation: "Parasympathetic (ACh on M₂ receptors): affects mainly atria, SA node (↓ heart rate), AV node (↓ conduction velocity, can cause AV block). Little effect on ventricles (minimal vagal innervation)."
+            },
+            {
+                question: "Cardiac output equals:",
+                options: [
+                    "Heart rate × stroke volume",
+                    "Blood pressure × peripheral resistance",
+                    "End-diastolic volume × ejection fraction",
+                    "Preload × afterload"
+                ],
+                correct: 0,
+                explanation: "Cardiac output (CO) = heart rate (HR) × stroke volume (SV). Normal ~5 L/min (70 bpm × 70 mL). SV determined by preload, afterload, contractility. CO matches metabolic demands."
+            },
+            {
+                question: "Afterload for the left ventricle is primarily determined by:",
+                options: [
+                    "Venous return",
+                    "Aortic pressure",
+                    "Right ventricular pressure",
+                    "Atrial pressure"
+                ],
+                correct: 1,
+                explanation: "Afterload: resistance ventricle must overcome to eject blood. Left ventricle: aortic pressure (mainly diastolic) and arterial stiffness. Right ventricle: pulmonary artery pressure. Increased afterload decreases stroke volume (inverse relationship)."
+            },
+            {
+                question: "Ejection fraction is calculated as:",
+                options: [
+                    "Stroke volume / end-diastolic volume",
+                    "Stroke volume / end-systolic volume",
+                    "Cardiac output / body surface area",
+                    "Heart rate × stroke volume"
+                ],
+                correct: 0,
+                explanation: "Ejection fraction (EF) = (stroke volume / end-diastolic volume) × 100%. Normal 55-70%. Important index of systolic function. Reduced in heart failure, cardiomyopathy."
+            },
+            {
+                question: "The QRS complex on ECG represents:",
+                options: [
+                    "Atrial depolarization",
+                    "Ventricular depolarization",
+                    "Ventricular repolarization",
+                    "Atrial repolarization"
+                ],
+                correct: 1,
+                explanation: "ECG: P wave (atrial depolarization), PR interval (AV conduction), QRS (ventricular depolarization), ST segment (ventricular plateau), T wave (ventricular repolarization). Atrial repolarization hidden in QRS."
+            },
+            {
+                question: "Cardiac muscle differs from skeletal muscle in having:",
+                options: [
+                    "Intercalated discs",
+                    "Automaticity",
+                    "Long refractory period",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Cardiac muscle unique features: 1) Intercalated discs, 2) Automaticity (pacemaker cells), 3) Long refractory period (prevents tetanus), 4) Functional syncytium, 5) Calcium-induced calcium release, 6) Aerobic metabolism only."
+            },
+            {
+                question: "The force-frequency relationship in cardiac muscle shows that:",
+                options: [
+                    "Increased heart rate decreases contractility",
+                    "Increased heart rate increases contractility",
+                    "No relationship exists",
+                    "Only sympathetic stimulation affects contractility"
+                ],
+                correct: 1,
+                explanation: "Force-frequency relationship (Bowditch effect): increased heart rate → increased contractility due to: 1) More calcium entry per unit time, 2) Increased SR calcium loading, 3) Reduced time for calcium extrusion. Positive staircase."
+            },
+            {
+                question: "Digitalis increases cardiac contractility by:",
+                options: [
+                    "Inhibiting Na⁺/K⁺ ATPase → increasing intracellular Na⁺ → decreasing Na⁺/Ca²⁺ exchange → increasing intracellular Ca²⁺",
+                    "Directly increasing calcium release from SR",
+                    "Activating beta-1 receptors",
+                    "Blocking potassium channels"
+                ],
+                correct: 0,
+                explanation: "Digitalis inhibits Na⁺/K⁺ ATPase → ↑ intracellular Na⁺ → ↓ Na⁺ gradient → ↓ Na⁺/Ca²⁺ exchange (normally removes Ca²⁺) → ↑ intracellular Ca²⁺ → ↑ contractility. Used in heart failure, but narrow therapeutic window."
+            },
+            {
+                question: "Myocardial ischemia primarily affects cardiac muscle by:",
+                options: [
+                    "Increasing ATP production",
+                    "Causing anaerobic metabolism, acidosis, and impaired contraction",
+                    "Improving oxygen delivery",
+                    "Increasing contractility"
+                ],
+                correct: 1,
+                explanation: "Ischemia: reduced blood flow → hypoxia → anaerobic glycolysis → lactate accumulation → acidosis → impaired contraction (H⁺ competes with Ca²⁺ for troponin), membrane damage, arrhythmias, eventual cell death."
+            },
+            {
+                question: "Hypertrophic cardiomyopathy involves:",
+                options: [
+                    "Dilated ventricles with poor contraction",
+                    "Thickened ventricular septum with impaired filling",
+                    "Thinned ventricular walls",
+                    "Normal cardiac dimensions"
+                ],
+                correct: 1,
+                explanation: "Hypertrophic cardiomyopathy: autosomal dominant (MYH7, MYBPC3 mutations) → asymmetric septal hypertrophy → diastolic dysfunction (impaired filling), dynamic outflow obstruction, arrhythmias, sudden cardiac risk. Echocardiography diagnostic."
+            },
+            {
+                question: "The most abundant ion channels in SA node pacemaker cells are:",
+                options: [
+                    "Fast Na⁺ channels",
+                    "L-type Ca²⁺ channels and funny channels (Iₓ)",
+                    "Delayed rectifier K⁺ channels only",
+                    "Cl⁻ channels"
+                ],
+                correct: 1,
+                explanation: "SA node pacemaker potential: 1) Funny current (Iₓ: Na⁺/K⁺ inward) initiates depolarization, 2) T-type Ca²⁺ channels, 3) L-type Ca²⁺ channels (main depolarization), 4) Delayed rectifier K⁺ channels (repolarization). No fast Na⁺ channels."
+            },
+            {
+                question: "Cardiac muscle relaxation requires:",
+                options: [
+                    "ATP-dependent calcium reuptake into SR",
+                    "Calcium extrusion via Na⁺/Ca²⁺ exchange",
+                    "Both A and B",
+                    "No energy expenditure"
+                ],
+                correct: 2,
+                explanation: "Relaxation (lusitropy): 1) SERCA2a pumps Ca²⁺ back into SR (70%), 2) Na⁺/Ca²⁺ exchanger removes Ca²⁺ (28%), 3) Plasma membrane Ca²⁺ ATPase (2%). Phospholamban regulates SERCA2a (phosphorylation increases activity)."
+            },
+            {
+                question: "The Frank-Starling curve shifts upward with:",
+                options: [
+                    "Increased contractility",
+                    "Decreased contractility",
+                    "Increased afterload",
+                    "Decreased preload"
+                ],
+                correct: 0,
+                explanation: "Frank-Starling curve plots stroke volume vs end-diastolic volume. Upward shift: increased contractility (sympathetic, digitalis). Downward shift: decreased contractility (heart failure, beta-blockers). Afterload changes curve position and slope."
+            },
+            {
+                question: "Cardiac muscle primarily uses which energy substrate?",
+                options: [
+                    "Fatty acids (60-70%)",
+                    "Glucose only",
+                    "Ketones only",
+                    "Amino acids"
+                ],
+                correct: 0,
+                explanation: "Cardiac metabolism: fatty acids (60-70% under normal conditions), glucose (30-40%), lactate, ketones (minor). During ischemia, shifts to glycolysis (less efficient). Diabetes impairs fatty acid metabolism → lipotoxicity."
+            },
+            {
+                question: "The length of cardiac muscle sarcomere at optimal stretch is approximately:",
+                options: [
+                    "1.6 μm",
+                    "2.2 μm",
+                    "3.0 μm",
+                    "Same as skeletal muscle"
+                ],
+                correct: 1,
+                explanation: "Cardiac sarcomere optimal length: ~2.2 μm (slightly longer than skeletal muscle's ~2.0 μm). At normal filling, sarcomeres ~2.0 μm, can stretch to ~2.3-2.4 μm. Beyond ~2.4 μm, force decreases (descending limb)."
+            },
+            {
+                question: "The refractory period in cardiac muscle is primarily due to:",
+                options: [
+                    "Na⁺ channel inactivation",
+                    "K⁺ channel activation",
+                    "L-type Ca²⁺ channel inactivation",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Long refractory period results from: 1) Fast Na⁺ channel inactivation, 2) L-type Ca²⁺ channel slow inactivation, 3) Delayed rectifier K⁺ channel activation. Ensures complete relaxation before next contraction, preventing tetanus."
+            },
+            {
+                question: "Which statement about cardiac muscle contraction is FALSE?",
+                options: [
+                    "It requires extracellular calcium",
+                    "It can undergo tetanic contraction",
+                    "It has a long refractory period",
+                    "It exhibits automaticity in pacemaker cells"
+                ],
+                correct: 1,
+                explanation: "Cardiac muscle CANNOT undergo tetanic contraction due to long refractory period (≈ contraction duration). This ensures rhythmic pumping with filling time. Skeletal muscle can tetanize. All other statements are true."
+            },
+            {
+                question: "The most common cause of decreased cardiac contractility in heart failure is:",
+                options: [
+                    "β-adrenergic receptor downregulation",
+                    "Increased calcium sensitivity",
+                    "Enhanced SERCA2a function",
+                    "Increased phospholamban phosphorylation"
+                ],
+                correct: 0,
+                explanation: "Heart failure: chronic sympathetic activation → β₁-receptor downregulation and desensitization → decreased response to catecholamines. Also: abnormal calcium handling (decreased SERCA2a, increased Na⁺/Ca²⁺ exchange), myocyte loss, fibrosis."
+            }
+        ];
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initialize the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionsSection = document.getElementById('questions-section');
+            const answerSection = document.getElementById('answer-section');
+            const answerBank = document.getElementById('answer-bank');
+            const submitBtn = document.getElementById('submit-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultsSection = document.getElementById('results-section');
+            const scoreValue = document.getElementById('score-value');
+            const attemptedValue = document.getElementById('attempted-value');
+            const passedValue = document.getElementById('passed-value');
+            const failedValue = document.getElementById('failed-value');
+            const detailedAnswers = document.getElementById('detailed-answers');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let userAnswers = Array(quizData.length).fill(null);
+            
+            // Create question elements with shuffled answer options
+            quizData.forEach((questionData, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                // Shuffle the options but remember correct answer position
+                const optionsWithIndices = questionData.options.map((option, i) => ({ option, originalIndex: i }));
+                const shuffledOptions = shuffleArray([...optionsWithIndices]);
+                const correctAnswerNewIndex = shuffledOptions.findIndex(item => item.originalIndex === questionData.correct);
+                
+                // Store the new correct index in the question data
+                questionData.shuffledCorrect = correctAnswerNewIndex;
+                
+                // Add category-specific notes
+                let categoryNote = '';
+                if (index < 25) { // Skeletal Muscle
+                    categoryNote = `<div class="peripheral-note">Skeletal Muscle: This question covers structure, contraction mechanisms, regulation, and clinical correlations of skeletal muscle.</div>`;
+                } else if (index < 45) { // Smooth Muscle
+                    categoryNote = `<div class="cranial-note">Smooth Muscle: This question covers smooth muscle types, contraction regulation, calcium handling, and unique features compared to striated muscle.</div>`;
+                } else { // Cardiac Muscle
+                    categoryNote = `<div class="sacral-note">Cardiac Muscle: This question covers cardiac muscle structure, electrical activity, contraction mechanics, and regulation of cardiac output.</div>`;
+                }
+                
+                questionElement.innerHTML = `
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${questionData.question}</div>
+                    ${categoryNote}
+                    <div class="options">
+                        ${shuffledOptions.map((item, optionIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optionIndex}" data-original="${item.originalIndex}" data-letter="${String.fromCharCode(65 + optionIndex)}">
+                                <div class="option-content">${item.option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                questionsSection.appendChild(questionElement);
+                
+                // Create answer element for answer bank
+                const answerElement = document.createElement('div');
+                answerElement.className = 'answer-item';
+                answerElement.innerHTML = `
+                    <strong>${index + 1}. ${questionData.question}</strong><br>
+                    <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span>
+                `;
+                answerBank.appendChild(answerElement);
+            });
+            
+            // Update progress bar
+            function updateProgress() {
+                const answered = userAnswers.filter(answer => answer !== null).length;
+                const progress = (answered / quizData.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // Remove selected class from all options in this question
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+                    questionOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store user's answer
+                    userAnswers[questionIndex] = optionIndex;
+                    
+                    // Update progress
+                    updateProgress();
+                });
+            });
+            
+            // Submit button event listener
+            submitBtn.addEventListener('click', function() {
+                let score = 0;
+                let attempted = 0;
+                let passed = 0;
+                let failed = 0;
+                
+                // Clear previous detailed answers
+                detailedAnswers.innerHTML = '';
+                
+                // Evaluate answers
+                quizData.forEach((questionData, index) => {
+                    const userAnswer = userAnswers[index];
+                    const correctAnswer = questionData.shuffledCorrect;
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${index}"]`);
+                    
+                    if (userAnswer !== null) {
+                        attempted++;
+                        
+                        // Mark correct/incorrect answers
+                        questionOptions.forEach((option, optionIndex) => {
+                            if (optionIndex === correctAnswer) {
+                                option.classList.add('correct');
+                            } else if (optionIndex === userAnswer && userAnswer !== correctAnswer) {
+                                option.classList.add('incorrect');
+                            }
+                        });
+                        
+                        if (userAnswer === correctAnswer) {
+                            score++;
+                            passed++;
+                        } else {
+                            failed++;
+                        }
+                        
+                        // Get the original letter for the user's answer
+                        const userOptionElement = document.querySelector(`.option[data-question="${index}"][data-option="${userAnswer}"]`);
+                        const userOriginalIndex = userOptionElement ? parseInt(userOptionElement.getAttribute('data-original')) : null;
+                        const userAnswerLetter = userOriginalIndex !== null ? String.fromCharCode(65 + userOriginalIndex) : '?';
+                        const userAnswerText = userOptionElement ? userOptionElement.querySelector('.option-content').textContent : 'Not selected';
+                        
+                        // Create detailed answer element
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        const userAnswerClass = userAnswer === correctAnswer ? 'answer-correct' : 'answer-incorrect';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="${userAnswerClass}">Your answer: ${userAnswerLetter}. ${userAnswerText}</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="peripheral-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    } else {
+                        // Create detailed answer for unattempted question
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="answer-incorrect">Your answer: Not attempted</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="peripheral-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    }
+                });
+                
+                // Update score and stats
+                scoreValue.textContent = `${score}/${quizData.length}`;
+                attemptedValue.textContent = attempted;
+                passedValue.textContent = passed;
+                failedValue.textContent = failed;
+                
+                // Show results section and answer section
+                resultsSection.style.display = 'block';
+                answerSection.classList.add('visible');
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Reset button event listener
+            resetBtn.addEventListener('click', function() {
+                userAnswers = Array(quizData.length).fill(null);
+                
+                // Clear all selections
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Hide results section and answer section
+                resultsSection.style.display = 'none';
+                answerSection.classList.remove('visible');
+                
+                // Reset progress bar
+                progressBar.style.width = '0%';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
